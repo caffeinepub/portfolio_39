@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+
+        /* Light mode (not primary use, but defined for completeness) */
+        --background: 0.97 0.005 80;
+        --foreground: 0.18 0.02 260;
+        --card: 1 0 0;
+        --card-foreground: 0.18 0.02 260;
+        --popover: 1 0 0;
+        --popover-foreground: 0.18 0.02 260;
+        --primary: 0.72 0.18 65;
+        --primary-foreground: 0.12 0.01 260;
+        --secondary: 0.93 0.01 80;
+        --secondary-foreground: 0.18 0.02 260;
+        --muted: 0.93 0.01 80;
+        --muted-foreground: 0.5 0.01 260;
+        --accent: 0.72 0.18 65;
+        --accent-foreground: 0.12 0.01 260;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 0.88 0.01 80;
+        --input: 0.88 0.01 80;
+        --ring: 0.72 0.18 65;
+        --chart-1: 0.72 0.18 65;
+        --chart-2: 0.6 0.118 184.704;
+        --chart-3: 0.398 0.07 227.392;
+        --chart-4: 0.828 0.189 84.429;
+        --chart-5: 0.769 0.188 70.08;
+        --sidebar: 0.985 0 0;
+        --sidebar-foreground: 0.145 0 0;
+        --sidebar-primary: 0.72 0.18 65;
+        --sidebar-primary-foreground: 0.985 0 0;
+        --sidebar-accent: 0.97 0 0;
+        --sidebar-accent-foreground: 0.205 0 0;
+        --sidebar-border: 0.922 0 0;
+        --sidebar-ring: 0.708 0 0;
+
+        /* Custom tokens */
+        --gold: 0.78 0.19 68;
+        --gold-dim: 0.65 0.15 68;
+        --charcoal: 0.16 0.01 260;
+        --charcoal-light: 0.22 0.01 260;
+        --charcoal-surface: 0.19 0.01 260;
+    }
+
+    .dark {
+        --background: 0.13 0.01 260;
+        --foreground: 0.93 0.01 80;
+        --card: 0.17 0.01 260;
+        --card-foreground: 0.93 0.01 80;
+        --popover: 0.19 0.01 260;
+        --popover-foreground: 0.93 0.01 80;
+        --primary: 0.78 0.19 68;
+        --primary-foreground: 0.12 0.01 260;
+        --secondary: 0.22 0.01 260;
+        --secondary-foreground: 0.93 0.01 80;
+        --muted: 0.22 0.01 260;
+        --muted-foreground: 0.6 0.01 260;
+        --accent: 0.78 0.19 68;
+        --accent-foreground: 0.12 0.01 260;
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.985 0 0;
+        --border: 1 0 0 / 8%;
+        --input: 1 0 0 / 10%;
+        --ring: 0.78 0.19 68;
+        --chart-1: 0.78 0.19 68;
+        --chart-2: 0.696 0.17 162.48;
+        --chart-3: 0.769 0.188 70.08;
+        --chart-4: 0.627 0.265 303.9;
+        --chart-5: 0.645 0.246 16.439;
+        --sidebar: 0.17 0.01 260;
+        --sidebar-foreground: 0.93 0.01 80;
+        --sidebar-primary: 0.78 0.19 68;
+        --sidebar-primary-foreground: 0.12 0.01 260;
+        --sidebar-accent: 0.22 0.01 260;
+        --sidebar-accent-foreground: 0.93 0.01 80;
+        --sidebar-border: 1 0 0 / 8%;
+        --sidebar-ring: 0.78 0.19 68;
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', sans-serif;
+    }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: 'Playfair Display', serif;
+    }
+
+    .text-gold {
+        color: oklch(var(--gold));
+    }
+
+    .bg-gold {
+        background-color: oklch(var(--gold));
+    }
+
+    .border-gold {
+        border-color: oklch(var(--gold));
+    }
+
+    .text-gold-dim {
+        color: oklch(var(--gold-dim));
+    }
+
+    .bg-charcoal {
+        background-color: oklch(var(--charcoal));
+    }
+
+    .bg-charcoal-light {
+        background-color: oklch(var(--charcoal-light));
+    }
+
+    .bg-charcoal-surface {
+        background-color: oklch(var(--charcoal-surface));
+    }
+
+    .shadow-gold {
+        box-shadow: 0 0 30px oklch(var(--gold) / 0.15);
+    }
+
+    .shadow-gold-sm {
+        box-shadow: 0 0 15px oklch(var(--gold) / 0.1);
+    }
+}
+
+/* Fade-in animation for scroll reveal */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(32px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-delay-100 { animation-delay: 0.1s; }
+.animate-delay-200 { animation-delay: 0.2s; }
+.animate-delay-300 { animation-delay: 0.3s; }
+.animate-delay-400 { animation-delay: 0.4s; }
+.animate-delay-500 { animation-delay: 0.5s; }
+
+.section-hidden {
+    opacity: 0;
+    transform: translateY(32px);
+}
+
+.section-visible {
+    animation: fadeInUp 0.7s ease-out forwards;
+}
+
+/* Gold gradient text */
+.text-gradient-gold {
+    background: linear-gradient(135deg, oklch(0.85 0.2 75), oklch(0.72 0.19 55));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Shimmer button effect */
+.btn-gold {
+    background: linear-gradient(135deg, oklch(0.78 0.19 68), oklch(0.68 0.17 55));
+    transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+    background: linear-gradient(135deg, oklch(0.85 0.2 75), oklch(0.75 0.19 62));
+    box-shadow: 0 8px 25px oklch(0.78 0.19 68 / 0.35);
+    transform: translateY(-2px);
+}
+
+/* Card hover effect */
+.project-card {
+    transition: all 0.3s ease;
+    border: 1px solid oklch(1 0 0 / 0.08);
+}
+
+.project-card:hover {
+    border-color: oklch(var(--gold) / 0.4);
+    box-shadow: 0 8px 32px oklch(var(--gold) / 0.12);
+    transform: translateY(-4px);
+}
+
+/* Nav link underline animation */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: oklch(var(--gold));
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Skill tag */
+.skill-tag {
+    background: oklch(var(--gold) / 0.1);
+    border: 1px solid oklch(var(--gold) / 0.25);
+    color: oklch(var(--gold));
+    transition: all 0.2s ease;
+}
+
+.skill-tag:hover {
+    background: oklch(var(--gold) / 0.2);
+    border-color: oklch(var(--gold) / 0.5);
+}
+
+/* Input focus gold ring */
+.input-gold:focus {
+    outline: none;
+    border-color: oklch(var(--gold) / 0.6);
+    box-shadow: 0 0 0 3px oklch(var(--gold) / 0.12);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: oklch(var(--charcoal));
+}
+::-webkit-scrollbar-thumb {
+    background: oklch(var(--gold-dim) / 0.4);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--gold) / 0.6);
+}

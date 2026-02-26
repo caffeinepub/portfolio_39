@@ -1,0 +1,6 @@
+{
+  "frontend/src/index.css": "Global stylesheet defining the dark charcoal + amber/gold OKLCH design system, custom utility classes (text-gold, bg-charcoal, skill-tag, btn-gold, project-card, input-gold), scroll-reveal animations (fadeInUp, fadeIn), and Google Fonts import for Inter and Playfair Display.",
+  "frontend/tailwind.config.js": "Extended Tailwind config adding Inter/Playfair Display font families, gold and charcoal color palettes, gold box-shadow tokens, and custom keyframe animations (fade-in-up, fade-in, pulse-gold).",
+  "frontend/src/hooks/useQueries.ts": "React Query mutation hook (useSubmitContactForm) that wraps the backend's submitContactForm actor call with proper error handling and cache invalidation.",
+  "frontend/src/App.tsx": "Single-page portfolio with Navbar, Hero, About, Projects, Contact, and Footer sections. Fixed `RevealSection` to accept an optional `id` prop via a typed `RevealSectionProps` interface, passing it through to the underlying `<section>` element."
+}

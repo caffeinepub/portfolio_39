@@ -1,0 +1,15 @@
+{
+  "backend/main.mo": "Motoko actor that defines a Message type and exposes a `submitContactForm` function to validate and store contact form submissions, plus a `getAllMessages` query to retrieve them.",
+  "feature_evidence.json": "Feature evidence report mapping each portfolio feature (hero, about, projects, contact, navbar, dark theme) to their implementing files, components, test IDs, and confidence levels.",
+  "frontend-file-summaries.txt": "JSON document containing one-line summaries of the four main frontend source files: index.css, tailwind.config.js, useQueries.ts, and App.tsx.",
+  "frontend/index.css": "Base Tailwind stylesheet defining OKLCH CSS custom properties for light and dark color themes including backgrounds, foregrounds, charts, and sidebar tokens.",
+  "frontend/index.html": "Minimal HTML entry point that mounts the React app into a `#root` div and loads the TypeScript module entry point.",
+  "frontend/src/App.tsx": "Main single-page portfolio React component containing Navbar, Hero, About, Projects, Contact, and Footer sections with scroll-reveal animations and a contact form wired to the backend.",
+  "frontend/src/hooks/useActor.ts": "React Query hook that creates and caches an authenticated or anonymous ICP backend actor based on the current Internet Identity, invalidating dependent queries when the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Context provider and hook implementing Internet Identity authentication via `AuthClient`, exposing login/clear functions and status flags to the component tree.",
+  "frontend/src/hooks/useQueries.ts": "React Query mutation hook that calls the backend's `submitContactForm` actor method and invalidates the `messages` cache on success.",
+  "frontend/src/index.css": "Primary stylesheet importing Google Fonts and defining the dark charcoal/amber OKLCH design system, custom utility classes (text-gold, btn-gold, project-card), and scroll-reveal keyframe animations.",
+  "frontend/src/main.tsx": "React app entry point that wraps `App` with `QueryClientProvider` and `InternetIdentityProvider` before mounting to the DOM.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration for the portfolio frontend, defining dark mode, custom color tokens (gold, charcoal, semantic CSS variable-based colors), typography/container-query plugins, and extended theme values like fonts, border radii, and box shadows.",
+  "project_state.json": "Project state metadata for the Portfolio website, listing six implemented features (hero, about, projects, contact, navigation, dark theme) along with architectural notes, image requirements, and versioning info."
+}
